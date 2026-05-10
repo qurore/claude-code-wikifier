@@ -1,0 +1,76 @@
+{
+  "name": "wikifier",
+  "version": "0.1.0",
+  "description": "Wiki-driven AI Architecting for Claude Code. Turn any codebase into a living Functional-Domain Wiki.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Ryosuke Shiroshita",
+  "homepage": "https://github.com/qurore/claude-code-wikifier",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qurore/claude-code-wikifier.git"
+  },
+  "bugs": {
+    "url": "https://github.com/qurore/claude-code-wikifier/issues"
+  },
+  "keywords": [
+    "claude-code",
+    "claude-code-plugin",
+    "wiki",
+    "documentation",
+    "ddd",
+    "domain-driven-design",
+    "ai",
+    "code-analysis"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    ".claude-plugin",
+    "src",
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "build:hooks": "tsc -p .claude-plugin/hooks/tsconfig.json",
+    "build:all": "npm run build && npm run build:hooks",
+    "postinstall": "tsc -p .claude-plugin/hooks/tsconfig.json || true",
+    "type-check": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint src .claude-plugin/hooks --ext .ts,.tsx",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "test:all": "npm run type-check && npm run lint && npm run test:coverage",
+    "prepublishOnly": "npm run build && npm run test:all"
+  },
+  "peerDependencies": {
+    "tree-sitter": "^0.21.0",
+    "tree-sitter-typescript": "^0.23.0",
+    "tree-sitter-javascript": "^0.23.0"
+  },
+  "peerDependenciesMeta": {
+    "tree-sitter": { "optional": false },
+    "tree-sitter-typescript": { "optional": false },
+    "tree-sitter-javascript": { "optional": false }
+  },
+  "dependencies": {
+    "zod": "^3.23.0",
+    "yaml": "^2.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "@vitest/coverage-v8": "^2.0.0",
+    "eslint": "^9.0.0",
+    "tree-sitter": "^0.21.0",
+    "tree-sitter-typescript": "^0.23.0",
+    "tree-sitter-javascript": "^0.23.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.0.0"
+  }
+}

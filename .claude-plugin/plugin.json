@@ -1,0 +1,29 @@
+{
+  "name": "wikifier",
+  "version": "0.1.0",
+  "description": "Wiki-driven AI Architecting for Claude Code. Turn any codebase into a living Functional-Domain Wiki.",
+  "author": "Ryosuke Shiroshita",
+  "license": "MIT",
+  "homepage": "https://github.com/qurore/claude-code-wikifier",
+  "skills": [
+    { "name": "wikifier", "file": "skills/wikifier.md" },
+    { "name": "wikifier:partition", "file": "skills/wikifier-partition.md" },
+    { "name": "wikifier:discover", "file": "skills/wikifier-discover.md" },
+    { "name": "wikifier:reconcile", "file": "skills/wikifier-reconcile.md" },
+    { "name": "wikifier:repartition", "file": "skills/wikifier-repartition.md" },
+    { "name": "wikifier:generate", "file": "skills/wikifier-generate.md" },
+    { "name": "wikifier:assemble", "file": "skills/wikifier-assemble.md" },
+    { "name": "wikifier:resume", "file": "skills/wikifier-resume.md" },
+    { "name": "wikifier:doctor", "file": "skills/wikifier-doctor.md" }
+  ],
+  "agents": [
+    { "name": "domain-discovery", "file": "agents/domain-discovery.md" },
+    { "name": "group-wiki-generator", "file": "agents/group-wiki-generator.md" }
+  ],
+  "hooks": [
+    { "trigger": "PostToolUse", "match": "Write|Edit", "command": "node hooks/dist/token-budget.js" },
+    { "trigger": "PostToolUse", "match": "Write|Edit", "command": "node hooks/dist/modularity-floor.js" },
+    { "trigger": "PostToolUse", "match": "Write|Edit", "command": "node hooks/dist/ddd-quality.js" },
+    { "trigger": "PreToolUse", "match": "Task|Bash|Write|Edit", "command": "node hooks/dist/abort-detect.js" }
+  ]
+}
